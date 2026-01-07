@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>User Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+    Name:
+    <input type="text" id="name"><br><br>
+
+    Email:
+    <input type="text" id="email"><br><br>
+
+    Password:
+    <input type="password" id="password"><br><br>
+
+    Phone Number:
+    <input type="text" id="phone"><br><br>
+
+    Date of Birth:
+    <input type="date" id="dob"><br><br>
+
+    <input type="submit" value="Submit">
+
+</form>
+
+<script>
+function validateForm() {
+
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+    var phone = document.getElementById("phone").value;
+    var dob = document.getElementById("dob").value;
+
+    var namePattern = /^[A-Za-z]{3,}$/;
+    if (!namePattern.test(name)) {
+        alert("Name must contain only alphabets and be at least 3 characters long.");
+        return false;
+    }
+
+    var emailPattern = /^[a-zA-Z0-9._]+@[a-zA-Z]+\.[a-zA-Z]{2,}$/;
+    if (!emailPattern.test(email)) {
+        alert("Enter a valid email in the format username@domain.extension");
+        return false;
+    }
+
+    var passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+    if (!passwordPattern.test(password)) {
+        alert("Password must be at least 8 characters and include uppercase, lowercase, number and special character");
+        return false;
+    }
+
+    var phonePattern = /^[0-9]{10}$/;
+    if (!phonePattern.test(phone)) {
+        alert("Phone number must contain exactly 10 digits");
+        return false;
+    }
+
+    if (dob === "") {
+        alert("Please select your date of birth");
+        return false;
+    }
+
+    alert("Form submitted successfully!");
+    return true;
+}
+</script>
+
+</body>
+</html>
